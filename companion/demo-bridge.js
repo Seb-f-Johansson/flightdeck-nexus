@@ -1,0 +1,5 @@
+// Contract exerciser. Replace makeSample() with a SimConnect adapter in the native companion.
+const endpoint=process.env.FLIGHTDECK_URL||'http://localhost:4173',token=process.env.FLIGHTDECK_BRIDGE_TOKEN||'local-development';
+function makeSample(){return{version:1,capturedAt:new Date().toISOString(),simulatorTime:new Date().toISOString(),source:'Companion contract demo',aircraft:{icao:'B738',title:'Boeing 737-800',registration:'OK-TSA'},position:{latitude:50.1008,longitude:14.26,altitudeFt:1247,groundSpeedKt:0},fuel:{totalKg:7200},onGround:true,enginesRunning:false,phase:'turnaround',gsx:{boarding:'active',fuel:'active',catering:'completed'}}}
+async function send(){const response=await fetch(`${endpoint}/api/telemetry`,{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${token}`},body:JSON.stringify(makeSample())});if(!response.ok)throw new Error(`Bridge rejected: ${response.status} ${await response.text()}`);console.log(`[${new Date().toISOString()}] telemetry accepted`)}
+await send();setInterval(()=>send().catch(error=>console.error(error.message)),5000);
