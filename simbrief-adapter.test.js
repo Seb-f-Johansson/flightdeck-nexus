@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {normalizeSimBrief,applySimBrief,SAMPLE_OFP} from './simbrief-adapter.js';import {createFlight} from './engine.js';
+test('SimBrief plan supplies schedule, taxi and required fuel',()=>{const p=normalizeSimBrief(SAMPLE_OFP),s=createFlight();applySimBrief(s,p);assert.equal(s.targetFuelKg,8120);assert.equal(s.slot.taxiMinutes,18);assert.equal(s.schedule.scheduledOut,'2026-08-07T18:57:00.000Z');assert.equal(s.schedule.scheduledTakeoff,'2026-08-07T19:15:00.000Z')});

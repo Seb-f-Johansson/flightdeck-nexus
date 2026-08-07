@@ -1,0 +1,39 @@
+# Flightdeck EFB — Phase 1
+
+A local-first electronic flight bag and airline-operations simulation platform.
+
+## Run
+
+Use the bundled Node runtime or any Node 20+ installation:
+
+```powershell
+node server.js
+```
+
+Open `http://localhost:4173`.
+
+## Current vertical slice
+
+- Unified Home, Flight, Turnaround, Airports, Paperwork and Settings navigation
+- Persistent local preferences and active-flight lifecycle
+- Planned → active → completed flight-state workflow
+- Source-health states for connected, simulated, stale, disconnected and unconfigured data
+- Airbus and Boeing scope with universal EASA/FAA-style paperwork target
+- Deterministic 162-passenger manifest with bags, connections, priority and assistance needs
+- Dependency-aware parallel turnaround services
+- Passenger boarding, baggage and fuel progress
+- ATC slot, late-connection and payload events
+- Operational decisions with time and cost consequences
+- Aircraft release gate
+- Switchable live local-time and simulator-time authority
+- Read-only GSX observer contract, normalized service events, and timestamped audit trail
+- Airport workspace for simulator weather, provider-specific ATIS, SimBrief NOTAMs, runways and frequencies
+- Provenance and freshness labels; unavailable feeds never silently fall back to another provider
+- Manual VATSIM/IVAO TOBT, TSAT and CTOT entry
+- SimBrief OFP normalization for schedule, taxi times and required fuel
+
+## Next integrations
+
+Phase 2 begins with real SimBrief authentication and active-flight creation. It is followed by a native MSFS companion for simulator time, weather, fuel and GSX LVars; live ATIS providers; aircraft profiles; persistent flight reports; and a licensed live NOTAM source. Until those bridges are connected, demonstration observations remain explicitly labelled.
+
+GSX remains the service authority. Turnaround observes service-state LVars and never initiates GSX actions.

@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {AIRPORTS,selectAtis,freshness,decodeMetar,departureBriefing} from './airport-data.js';
+test('selects provider-specific ATIS and preserves provenance',()=>{const atis=selectAtis(AIRPORTS.EKCH,'VATSIM');assert.equal(atis.available,true);assert.equal(atis.provider,'VATSIM');assert.match(atis.text,/Juliet/)});
+test('does not masquerade an unavailable provider as another source',()=>{const atis=selectAtis(AIRPORTS.EKCH,'IVAO');assert.equal(atis.available,false);assert.equal(atis.provider,'IVAO');assert.match(atis.text,/No supported IVAO/)});
+test('marks old observations stale',()=>{assert.equal(freshness('2026-08-07T18:00:00Z','2026-08-07T18:31:00Z').stale,true)});
+test('decodes a METAR into normal language',()=>{const decoded=decodeMetar(AIRPORTS.EKCH.weather.raw);assert.equal(decoded.wind,'250° true, 12 kt, gusting 20 kt');assert.equal(decoded.visibility,'10 km or more');assert.match(decoded.clouds,/2,000 ft/);assert.equal(decoded.pressure,'1012 hPa')});
+test('builds a runway-specific briefing from sourced navdata',()=>{const brief=departureBriefing(AIRPORTS.EKCH,'22R');assert.equal(brief.airportElevation,'17 ft');assert.equal(brief.thresholdElevation,'13 ft');assert.equal(brief.lda,'3,300 m')});

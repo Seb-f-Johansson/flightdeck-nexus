@@ -1,0 +1,10 @@
+# Device-local flight state
+data/
+
+# Local environment and editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+node_modules/
