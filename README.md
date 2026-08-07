@@ -4,6 +4,8 @@ A local-first electronic flight bag and airline-operations simulation platform.
 
 See [INTEGRATIONS.md](INTEGRATIONS.md) for the verified status and external prerequisites of every provider connection.
 
+The buildable Windows SimConnect bridge and setup guide are in [companion-windows](companion-windows/README.md).
+
 ## Run
 
 Use the bundled Node runtime or any Node 20+ installation:
