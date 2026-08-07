@@ -23,6 +23,7 @@ Open `http://localhost:4173`.
 - Airbus and Boeing scope with universal EASA/FAA-style paperwork target
 - Working OFP, release, loadsheet/LMC, fuel, technical-log and conditional-form pack
 - PIN acceptance with signer identity, revision hash, audit history and amendment invalidation
+- Durable postflight reports with route, actuals, fuel variance, passenger reconciliation, cost and paperwork status
 - Deterministic 162-passenger manifest with bags, connections, priority and assistance needs
 - Dependency-aware parallel turnaround services
 - Passenger boarding, baggage and fuel progress
