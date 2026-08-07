@@ -2,6 +2,8 @@
 
 A local-first electronic flight bag and airline-operations simulation platform.
 
+See [INTEGRATIONS.md](INTEGRATIONS.md) for the verified status and external prerequisites of every provider connection.
+
 ## Run
 
 Use the bundled Node runtime or any Node 20+ installation:
