@@ -18,6 +18,8 @@ Open `http://localhost:4173`.
 - Persistent local preferences and active-flight lifecycle
 - Planned → active → completed flight-state workflow
 - Source-health states for connected, simulated, stale, disconnected and unconfigured data
+- Versioned and authenticated local simulator telemetry contract
+- Live simulator clock, aircraft identity, position, fuel and GSX-state ingestion
 - Airbus and Boeing scope with universal EASA/FAA-style paperwork target
 - Deterministic 162-passenger manifest with bags, connections, priority and assistance needs
 - Dependency-aware parallel turnaround services
@@ -37,5 +39,9 @@ Open `http://localhost:4173`.
 ## Next integrations
 
 Phase 2 now includes real SimBrief latest-OFP import and active-flight creation. Next is the native MSFS companion for simulator time, weather, fuel and GSX LVars, followed by live ATIS providers, aircraft profiles, persistent flight reports and a licensed live NOTAM source. Until those bridges are connected, demonstration observations remain explicitly labelled.
+
+## Companion contract
+
+The EFB accepts version 1 telemetry at `POST /api/telemetry` using `Authorization: Bearer <FLIGHTDECK_BRIDGE_TOKEN>`. Copy `.env.example` to `.env` or set the variables in the launch environment. `companion/demo-bridge.js` exercises the exact contract that the native SimConnect/GSX reader will implement. Telemetry is deliberately ephemeral; flight records are persisted separately.
 
 GSX remains the service authority. Turnaround observes service-state LVars and never initiates GSX actions.

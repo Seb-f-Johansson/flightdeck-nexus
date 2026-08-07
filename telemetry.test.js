@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {normalizeTelemetry,telemetryHealth} from './telemetry.js';
+const sample={version:1,capturedAt:'2026-08-07T18:00:00Z',simulatorTime:'2026-08-07T18:00:00Z',aircraft:{icao:'B738',title:'Boeing 737-800',registration:'OK-TSA'},position:{latitude:50.1,longitude:14.2,altitudeFt:1200,groundSpeedKt:0},fuel:{totalKg:7200},onGround:true,enginesRunning:false,phase:'turnaround'};
+test('normalizes the versioned simulator telemetry contract',()=>{const value=normalizeTelemetry(sample,'2026-08-07T18:00:01Z');assert.equal(value.aircraft.icao,'B738');assert.equal(value.fuel.totalKg,7200);assert.equal(value.receivedAt,'2026-08-07T18:00:01Z')});
+test('rejects incompatible or malformed telemetry',()=>{assert.throws(()=>normalizeTelemetry({...sample,version:2}),/Unsupported/);assert.throws(()=>normalizeTelemetry({...sample,position:{latitude:'bad',longitude:1}}),/latitude/)});
+test('marks telemetry stale after thirty seconds',()=>{const value=normalizeTelemetry(sample,'2026-08-07T18:00:01Z');assert.equal(telemetryHealth(value,'2026-08-07T18:00:32Z').status,'stale')});
