@@ -49,4 +49,6 @@ Phase 2 now includes real SimBrief latest-OFP import and active-flight creation.
 
 The EFB accepts version 1 telemetry at `POST /api/telemetry` using `Authorization: Bearer <FLIGHTDECK_BRIDGE_TOKEN>`. Copy `.env.example` to `.env` or set the variables in the launch environment. `companion/demo-bridge.js` exercises the exact contract that the native SimConnect/GSX reader will implement. Telemetry is deliberately ephemeral; flight records are persisted separately.
 
+`companion/msfs-mapper.js` defines the required SimVars and converts raw SimConnect snapshots into the telemetry contract, including unit-safe fuel conversion and flight-phase derivation. GSX service states in telemetry are deduplicated and applied to the live Turnaround board with a timestamped audit source.
+
 GSX remains the service authority. Turnaround observes service-state LVars and never initiates GSX actions.
