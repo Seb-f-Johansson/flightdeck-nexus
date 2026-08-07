@@ -31,9 +31,11 @@ Open `http://localhost:4173`.
 - Provenance and freshness labels; unavailable feeds never silently fall back to another provider
 - Manual VATSIM/IVAO TOBT, TSAT and CTOT entry
 - SimBrief OFP normalization for schedule, taxi times and required fuel
+- Real latest-OFP retrieval by SimBrief Pilot ID or username
+- Review-before-activation flow with persisted flight identity, route, aircraft, schedule and fuel
 
 ## Next integrations
 
-Phase 2 begins with real SimBrief authentication and active-flight creation. It is followed by a native MSFS companion for simulator time, weather, fuel and GSX LVars; live ATIS providers; aircraft profiles; persistent flight reports; and a licensed live NOTAM source. Until those bridges are connected, demonstration observations remain explicitly labelled.
+Phase 2 now includes real SimBrief latest-OFP import and active-flight creation. Next is the native MSFS companion for simulator time, weather, fuel and GSX LVars, followed by live ATIS providers, aircraft profiles, persistent flight reports and a licensed live NOTAM source. Until those bridges are connected, demonstration observations remain explicitly labelled.
 
 GSX remains the service authority. Turnaround observes service-state LVars and never initiates GSX actions.
