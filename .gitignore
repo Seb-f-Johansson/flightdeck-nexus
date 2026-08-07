@@ -1,5 +1,8 @@
 # Device-local flight state
 data/
+companion-windows/bin/
+companion-windows/obj/
+companion-windows/publish/
 
 # Local environment and editor files
 .env
