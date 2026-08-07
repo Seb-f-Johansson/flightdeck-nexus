@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {normalizeVatsimAtis,normalizeSayIntentionsWx,unavailableProvider} from './provider-adapters.js';
+test('selects the exact VATSIM airport ATIS and joins text lines',()=>{const value=normalizeVatsimAtis([{callsign:'LKPR_ATIS',frequency:'122.150',atis_code:'C',text_atis:['PRAHA INFO C','RWY 24'],last_updated:'2026-08-07T10:00:00Z'}],'LKPR');assert.equal(value.available,true);assert.equal(value.letter,'C');assert.equal(value.text,'PRAHA INFO C RWY 24')});
+test('reports an offline VATSIM station without fallback',()=>{const value=normalizeVatsimAtis([],'LEMH');assert.equal(value.available,false);assert.match(value.message,/No VATSIM ATIS/)});
+test('normalizes SayIntentions weather and airport ATIS',()=>{const value=normalizeSayIntentionsWx({airports:[{airport:'LEMH',atis:'Menorca information Alpha',metar:'LEMH METAR',active_runway:'19'}],comms:[]},'LEMH');assert.equal(value.provider,'SayIntentions');assert.equal(value.activeRunway,'19')});
+test('unavailable provider states preserve provenance',()=>{assert.equal(unavailableProvider('IVAO','LKPR','Adapter unavailable').provider,'IVAO')});
