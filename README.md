@@ -21,6 +21,8 @@ Open `http://localhost:4173`.
 - Versioned and authenticated local simulator telemetry contract
 - Live simulator clock, aircraft identity, position, fuel and GSX-state ingestion
 - Airbus and Boeing scope with universal EASA/FAA-style paperwork target
+- Working OFP, release, loadsheet/LMC, fuel, technical-log and conditional-form pack
+- PIN acceptance with signer identity, revision hash, audit history and amendment invalidation
 - Deterministic 162-passenger manifest with bags, connections, priority and assistance needs
 - Dependency-aware parallel turnaround services
 - Passenger boarding, baggage and fuel progress
