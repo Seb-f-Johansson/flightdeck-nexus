@@ -34,6 +34,8 @@ Open `http://localhost:4173`.
 - Read-only GSX observer contract, normalized service events, and timestamped audit trail
 - Airport workspace for simulator weather, provider-specific ATIS, SimBrief NOTAMs, runways and frequencies
 - Provenance and freshness labels; unavailable feeds never silently fall back to another provider
+- Live public VATSIM ATIS adapter and authenticated SayIntentions weather/ATIS adapter
+- SimBrief origin/destination-driven Airport selector with honest missing-navdata states
 - Manual VATSIM/IVAO TOBT, TSAT and CTOT entry
 - SimBrief OFP normalization for schedule, taxi times and required fuel
 - Real latest-OFP retrieval by SimBrief Pilot ID or username
